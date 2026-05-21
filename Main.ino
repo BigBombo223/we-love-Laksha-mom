@@ -1,6 +1,8 @@
 #include <LiquidCrystal_I2C.h>
 #include <Wire.h>
 
+LiquidCrystal_I2C lcd1(0x27, 16, 2);
+
 const int buttonPins[] = { 4 };
 
 const int happyFSR = A0;
@@ -19,7 +21,6 @@ long randNumber;
 
 #define FORCE_SENSOR_PIN A0
 
-int fsrReading = analogRead(sensor1);  // Read sensor value
 
 
 void setup() {
@@ -43,12 +44,16 @@ void setup() {
 
   lcd1.begin();
   lcd1.backlight();
+
+  
 }
 
 void loop() {
+  
   int input1 = analogRead(happyFSR);
   int input2 = analogRead(sadFSR);
   int input3 = analogRead(winFSR);
+
 
   if (digitalRead(4) == HIGH) {
     randNumber = random(2000, 4000);
@@ -71,13 +76,6 @@ void loop() {
     lcd1.clear();
   }
 
-  // Print the reading to the Serial Monitor for calibration
-  Serial.print("FSR Reading = ");
-  Serial.println(fsrReading);
-
-  // Map the analog reading (0-1023) to LED brightness (0-255)
-  int brightness = map(fsrReading, 0, 1023, 0, 255);
-  analogWrite(Led1, brightness);
 
   delay(100);
   
@@ -154,9 +152,4 @@ void winSound() {
 
   tone(buzzer, 784);
   delay(150);
-
-  tone(buzzer, 1047);
-  delay(500);
-
-  noTone(buzzer);
 }
