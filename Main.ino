@@ -3,7 +3,8 @@
 
 LiquidCrystal_I2C lcd1(0x27, 16, 2);
 
-const int buttonPins[] = { 4 };
+const int MotorBTN = 4;
+const int LCDBTN = 5;
 
 const int happyFSR = A0;
 const int sadFSR = A1;
@@ -25,7 +26,6 @@ long randNumber;
 
 void setup() {
   pinMode(5, INPUT_PULLUP);
-  pinMode(3, OUTPUT);
   pinMode(4, INPUT_PULLUP);
   pinMode(happyFSR, INPUT);
   pinMode(sadFSR, INPUT);
@@ -44,7 +44,7 @@ void setup() {
 
   lcd1.begin();
   lcd1.backlight();
-
+  lcd1.clear();
   
 }
 
@@ -66,15 +66,16 @@ void loop() {
     digitalWrite(In2, LOW);
   }
   if (digitalRead(5) == HIGH) {
-    randNumber = random(1, 6);
+    randNumber = random(1, 7);
+    lcd1.clear();
     delay(1500);
     lcd1.setCursor(0, 0);
     lcd1.print("You rolled:");
     lcd1.setCursor(0, 1);
     lcd1.print(randNumber);
-  } else {
-    lcd1.clear();
-  }
+
+    delay(500);
+  } 
 
 
   delay(100);
@@ -153,3 +154,4 @@ void winSound() {
   tone(buzzer, 784);
   delay(150);
 }
+
